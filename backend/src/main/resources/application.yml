@@ -1,0 +1,41 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: edusphere-backend
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/edusphere}
+    username: ${DATABASE_USER:edusphere}
+    password: ${DATABASE_PASSWORD:edusphere}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 30MB
+
+edusphere:
+  jwt:
+    secret: ${JWT_SECRET:edusphere-super-secret-key-change-this-in-production-256-bit-minimum}
+    expiration-ms: ${JWT_EXPIRATION_MS:604800000}
+  storage:
+    mode: ${STORAGE_MODE:local}
+    local-dir: ${STORAGE_LOCAL_DIR:./data/uploads}
+    s3-endpoint: ${S3_ENDPOINT:}
+    s3-bucket: ${S3_BUCKET:edusphere-files}
+  compiler:
+    timeout-seconds: ${COMPILER_TIMEOUT_SECONDS:5}
+    max-output-bytes: ${COMPILER_MAX_OUTPUT_BYTES:32768}
+    work-dir: ${COMPILER_WORK_DIR:./data/sandbox}
+  ai:
+    enabled: ${AI_ENABLED:true}
+    api-url: ${AI_API_URL:}
+    api-key: ${AI_API_KEY:}
+    model: ${AI_MODEL:gpt-4o-mini}
